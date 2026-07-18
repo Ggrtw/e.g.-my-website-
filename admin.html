@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin View • Donation Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="topbar">
+        <strong>Admin Panel</strong>
+        <div class="nav-links">
+          <a href="front.html">หน้าบ้าน</a>
+          <a href="admin.html">หน้าหลังบ้าน</a>
+          <a href="overlay.html">Overlay</a>
+        </div>
+      </div>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Admin View • Back Office</div>
+          <h1>หน้าหลังบ้านสำหรับผู้ดูแลและควบคุมระบบ</h1>
+          <p>ใช้สำหรับจัดการเสียงแจ้งเตือน ตัวอย่าง overlay และตรวจดูประวัติการบริจาคแบบเรียลไทม์</p>
+          <div class="hero-actions">
+            <a href="front.html" class="primary" style="text-decoration:none; display:inline-block;">ไปหน้าบ้าน</a>
+            <button id="openOverlayBtn" class="secondary">เปิด Overlay สำหรับ OBS</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img class="hero-gif" src="../anime-bubble.gif" alt="animated decor" />
+          <div class="stat-grid">
+            <div class="stat">
+              <span id="donationCount">0</span>
+              <small>รายการ</small>
+            </div>
+            <div class="stat">
+              <span id="totalAmount">฿0</span>
+              <small>ยอดรวม</small>
+            </div>
+            <div class="stat">
+              <span id="latestTier">50</span>
+              <small>ระดับเสียง</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>ควบคุมการแจ้งเตือน</h2>
+            <span class="pill">ผู้ดูแล</span>
+          </div>
+          <form id="adminForm" class="admin-form">
+            <label>
+              ชื่อผู้ดูแล
+              <input id="adminName" type="text" placeholder="ชื่อผู้ดูแล" />
+            </label>
+            <label>
+              ยอดเงิน
+              <input id="adminAmount" type="number" min="1" value="500" />
+            </label>
+            <label>
+              ข้อความ
+              <textarea id="adminMessage" placeholder="ข้อความจากผู้ดูแล"></textarea>
+            </label>
+            <button type="submit" class="secondary wide">เพิ่มตัวอย่างโดเนท</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>OBS Overlay Preview</h2>
+            <span class="pill">แสดงชื่อผู้บริจาคและข้อความ</span>
+          </div>
+          <div class="overlay-preview">
+            <div class="overlay-demo">
+              <div class="overlay-banner">
+                <div>
+                  <h3 id="overlayName">ผู้โดเนท</h3>
+                  <p id="overlayMessage">ข้อความจะปรากฏที่นี่</p>
+                </div>
+                <div class="overlay-badge" id="overlayAmount">฿0</div>
+              </div>
+            </div>
+            <div class="button-row">
+              <button id="openOverlayBtn2" class="primary">เปิด Overlay</button>
+              <button id="openOverlayBtn3" class="secondary">ทดสอบเสียง</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>ประวัติการบริจาค</h2>
+            <span class="pill" id="historyCount">0 รายการ</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+          <div class="button-row">
+            <button id="clearHistoryBtn" class="secondary">ล้างประวัติ</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

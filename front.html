@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Front View • Donation Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="topbar">
+        <strong>Donation Portal</strong>
+        <div class="nav-links">
+          <a href="front.html">หน้าบ้าน</a>
+          <a href="admin.html">หน้าหลังบ้าน</a>
+          <a href="overlay.html">Overlay</a>
+        </div>
+      </div>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Front View • Audience Page</div>
+          <h1>หน้าบ้านสำหรับผู้ชมและผู้บริจาค</h1>
+          <p>หน้าสำหรับผู้ชมและผู้บริจาคเท่านั้น จะเห็นข้อมูลรับบริจาคและปุ่มชำระ แต่ไม่แสดงส่วนควบคุมผู้ดูแล</p>
+          <div class="hero-actions">
+            <a href="index.html" class="primary" style="text-decoration:none; display:inline-block;">ไปหน้าแอดมิน</a>
+            <button id="openOverlayBtn" class="secondary">เปิด Overlay สำหรับ OBS</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img class="hero-gif" src="../anime-bubble.gif" alt="animated decor" />
+          <div class="stat-grid">
+            <div class="stat">
+              <span id="donationCount">0</span>
+              <small>รายการ</small>
+            </div>
+            <div class="stat">
+              <span id="totalAmount">฿0</span>
+              <small>ยอดรวม</small>
+            </div>
+            <div class="stat">
+              <span id="latestTier">50</span>
+              <small>ระดับเสียง</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>รับบริจาค</h2>
+            <span class="pill">หน้าบ้าน</span>
+          </div>
+          <form id="donateForm" class="donate-form">
+            <label>
+              ชื่อผู้บริจาค
+              <input id="donorName" type="text" placeholder="กรอกชื่อหรือใส่ Anonymous" />
+            </label>
+            <label>
+              ข้อความ
+              <textarea id="donorMessage" placeholder="เขียนแรงใจให้ทีมงาน"></textarea>
+            </label>
+            <div class="amount-grid">
+              <button type="button" class="amount-btn active" data-amount="50">฿50</button>
+              <button type="button" class="amount-btn" data-amount="100">฿100</button>
+              <button type="button" class="amount-btn" data-amount="500">฿500</button>
+              <button type="button" class="amount-btn" data-amount="1000">฿1000</button>
+            </div>
+            <label>
+              ยอดที่ต้องการ
+              <input id="customAmount" type="number" min="1" value="100" />
+            </label>
+            <button type="submit" class="primary wide">ยืนยันการบริจาค</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>ข้อมูลชำระ</h2>
+            <span class="pill">PromptPay / TrueMoney</span>
+          </div>
+          <div class="qr-card">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="200" fill="#fff" rx="16" />
+              <rect x="20" y="20" width="60" height="60" fill="#000" />
+              <rect x="120" y="20" width="60" height="60" fill="#000" />
+              <rect x="20" y="120" width="60" height="60" fill="#000" />
+              <rect x="44" y="44" width="12" height="12" fill="#fff" />
+              <rect x="144" y="44" width="12" height="12" fill="#fff" />
+              <rect x="44" y="144" width="12" height="12" fill="#fff" />
+              <rect x="80" y="80" width="40" height="40" fill="#000" />
+              <rect x="90" y="90" width="20" height="20" fill="#fff" />
+              <rect x="80" y="140" width="40" height="20" fill="#000" />
+              <rect x="140" y="80" width="40" height="40" fill="#000" />
+              <rect x="150" y="90" width="20" height="20" fill="#fff" />
+            </svg>
+            <div class="qr-label">เบอร์รับเงิน</div>
+            <div class="qr-hint">093-095-4246</div>
+            <button id="copyPromptpayBtn" class="secondary wide">คัดลอกเบอร์รับเงิน</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
